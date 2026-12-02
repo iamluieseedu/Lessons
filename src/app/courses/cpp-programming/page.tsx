@@ -27,6 +27,14 @@ export default function CppProgrammingPage() {
 
           <div className="flex items-center gap-2">
             <Link
+              href="/courses/cpp-programming/loops"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition flex items-center gap-1.5 shadow-2xs"
+            >
+              <Layers className="w-3 h-3 text-indigo-600" />
+              <span>Loop Visualizer</span>
+            </Link>
+
+            <Link
               href="/courses/cpp-programming/scanf"
               className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5 shadow-2xs"
             >
@@ -63,6 +71,32 @@ export default function CppProgrammingPage() {
             A comprehensive collegiate curriculum on memory architecture, pointer arithmetic, manual heap allocation, object-oriented encapsulation, polymorphism, and stream I/O formatting in modern C++.
           </p>
         </header>
+
+        {/* Interactive Loop Visualizer Callout */}
+        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 border border-indigo-800/70 text-white rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-xl">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
+                <Layers className="w-3 h-3" />
+                Interactive Execution Simulator
+              </span>
+              <span className="text-[11px] text-slate-400 font-mono">for &bull; while &bull; do-while &bull; nested</span>
+            </div>
+            <h3 className="text-lg font-bold text-white">
+              C Programming Loop Visualizer &amp; Transition Table
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Step-by-step synchronized C sub-expression highlighting, planar SVG flowcharts, live condition evaluation, dynamic Transition Table of Looping, nested loop (i, j) patterns, and side-by-side loop comparison.
+            </p>
+          </div>
+          <Link
+            href="/courses/cpp-programming/loops"
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shrink-0 flex items-center gap-1.5 shadow-md self-start sm:self-auto cursor-pointer"
+          >
+            <span>Launch Loop Visualizer</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
         {/* Interactive Lab Callout */}
         <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-rose-950 border border-slate-800 text-white rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
