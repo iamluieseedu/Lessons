@@ -76,7 +76,7 @@ export default function LaravelCoursePage() {
           <div className="space-y-1 max-w-xl">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                Practical Exam &bull; 100 Pts
+                Practical Exam
               </span>
               <span className="text-[11px] text-amber-300 font-mono font-bold">100+ Database Items Required</span>
             </div>
