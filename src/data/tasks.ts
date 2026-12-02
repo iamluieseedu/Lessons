@@ -305,5 +305,34 @@ export const DEFAULT_TASKS: CourseTask[] = [
     launchUrl: '/courses/cpp-programming/scanf',
     actionText: 'Launch Interactive Lab',
     isExternal: true
+  },
+  {
+    id: 'c-loop-visualizer-lab',
+    courseFolderId: 'cpp',
+    courseCode: 'CS-CPP1',
+    courseTitle: 'C / C++ Systems Programming',
+    title: 'Interactive C Programming Loop Visualizer & Transition Table',
+    badge: 'Interactive Simulator • Control Flow',
+    phaseTag: 'Loops & Execution Trace',
+    type: 'Practice Lab',
+    difficulty: 'Beginner',
+    status: 'active',
+    duration: '45 - 60 mins',
+    weekAlignment: 'Week 4 - 5 Looping Statements',
+    description: 'Step-by-step interactive C looping visualizer synchronizing granular sub-expression highlighting, planar SVG flowcharts, live variable/condition inspection, dynamic Transition Table of Looping, nested loop (i, j) patterns, and side-by-side Compare Loops mode.',
+    objectives: [
+      'Trace for, while, do-while, and nested (i, j) loops one sub-expression at a time',
+      'Inspect live condition substitution (Value → Substitute → TRUE/FALSE) and memory transitions',
+      'Read and navigate the dynamic Transition Table of Looping (4-col single and 8-col nested)',
+      'Compare pre-test vs post-test behavior using Start = 6, i <= 5 (0 vs 0 vs 1 iterations)'
+    ],
+    deliverables: [
+      'Trace single and nested loops using classroom presets (1..5, right triangle j <= i, multiplication table)',
+      'Verify infinite loop safety guard and Compare Loops special demo'
+    ],
+    techStack: ['C11 Standard', 'Planar SVG Flowchart', 'Transition Table', 'Compare Loops'],
+    launchUrl: '/courses/cpp-programming/loops/',
+    actionText: 'Launch Loop Visualizer',
+    isExternal: true
   }
 ];
