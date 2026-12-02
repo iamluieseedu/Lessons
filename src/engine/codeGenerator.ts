@@ -50,7 +50,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     const rawLines = [
       '#include <stdio.h>',
       '',
-      'int main(void) {',
+      'int main() {',
       `    for (${initExpr}; ${condExpr}; ${updateExpr}) {`,
       `        printf("%d\\n", ${v});`,
       '    }',
@@ -65,7 +65,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     return {
       lines: rawLines.map((text, idx) => ({ lineNumber: idx + 1, text })),
       spans: {
-        start: findSpan(rawLines, 3, 'int main(void)', 'start'),
+        start: findSpan(rawLines, 3, 'int main()', 'start'),
         init: initSpan,
         condition: condSpan,
         body: findSpan(rawLines, 5, `printf("%d\\n", ${v});`, 'body'),
@@ -84,7 +84,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     const rawLines = [
       '#include <stdio.h>',
       '',
-      'int main(void) {',
+      'int main() {',
       `    ${initExpr};`,
       `    while (${condExpr}) {`,
       `        printf("%d\\n", ${v});`,
@@ -97,7 +97,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     return {
       lines: rawLines.map((text, idx) => ({ lineNumber: idx + 1, text })),
       spans: {
-        start: findSpan(rawLines, 3, 'int main(void)', 'start'),
+        start: findSpan(rawLines, 3, 'int main()', 'start'),
         init: findSpan(rawLines, 4, `${initExpr};`, 'init'),
         condition: findSpan(rawLines, 5, condExpr, 'condition-true'),
         body: findSpan(rawLines, 6, `printf("%d\\n", ${v});`, 'body'),
@@ -116,7 +116,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     const rawLines = [
       '#include <stdio.h>',
       '',
-      'int main(void) {',
+      'int main() {',
       `    ${initExpr};`,
       '    do {',
       `        printf("%d\\n", ${v});`,
@@ -129,7 +129,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
     return {
       lines: rawLines.map((text, idx) => ({ lineNumber: idx + 1, text })),
       spans: {
-        start: findSpan(rawLines, 3, 'int main(void)', 'start'),
+        start: findSpan(rawLines, 3, 'int main()', 'start'),
         init: findSpan(rawLines, 4, `${initExpr};`, 'init'),
         body: findSpan(rawLines, 6, `printf("%d\\n", ${v});`, 'body'),
         update: findSpan(rawLines, 7, `${updateExpr};`, 'update'),
@@ -155,7 +155,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
   const rawLines = [
     '#include <stdio.h>',
     '',
-    'int main(void) {',
+    'int main() {',
     `    for (${initExpr}; ${condExpr}; ${updateExpr}) {`,
     `        for (${innerInitExpr}; ${innerCondExpr}; ${innerUpdateExpr}) {`,
     `            ${innerPrintf}`,
@@ -177,7 +177,7 @@ export function generateCCode(loopType: LoopType, config: LoopConfig): Generated
   return {
     lines: rawLines.map((text, idx) => ({ lineNumber: idx + 1, text })),
     spans: {
-      start: findSpan(rawLines, 3, 'int main(void)', 'start'),
+      start: findSpan(rawLines, 3, 'int main()', 'start'),
       init: outerInitSpan,
       condition: outerCondSpan,
       body: findSpan(rawLines, 6, innerPrintf, 'body'),
