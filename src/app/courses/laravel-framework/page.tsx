@@ -35,6 +35,13 @@ export default function LaravelCoursePage() {
               <span>Laravel Slides</span>
             </Link>
             <Link
+              href="/laravel/exam/"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-500 transition flex items-center gap-1.5 shadow-sm"
+            >
+              <CheckCircle2 className="w-3 h-3" />
+              <span>E-Commerce Exam</span>
+            </Link>
+            <Link
               href="/laravel/"
               className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition flex items-center gap-1.5"
             >
@@ -63,6 +70,30 @@ export default function LaravelCoursePage() {
             A comprehensive collegiate curriculum focusing on modern server-side architecture, MVC design patterns, Blade component layouts, Artisan CLI tooling, and database migrations in Laravel 11.
           </p>
         </header>
+
+        {/* Practical Exam Callout */}
+        <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-rose-950 border border-slate-800 text-white rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-xl">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                Practical Exam &bull; 100 Pts
+              </span>
+              <span className="text-[11px] text-amber-300 font-mono font-bold">100+ Database Items Required</span>
+            </div>
+            <h3 className="text-lg font-bold text-white">
+              Laravel 11 E-Commerce Storefront Practical Exam
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Full-stack E-Commerce build with normalized categories &amp; products, Factories &amp; Seeders (minimum 100 items verified in Tinker), Eloquent pagination, search, filters, shopping cart, and Admin CRUD.
+            </p>
+          </div>
+          <Link
+            href="/laravel/exam/"
+            className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0 flex items-center gap-1.5 shadow-md self-start sm:self-auto"
+          >
+            <span>Launch Practical Exam</span>
+          </Link>
+        </div>
 
         {/* Overview Section */}
         <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">

@@ -89,6 +89,37 @@ export const DEFAULT_TASKS: CourseTask[] = [
     isExternal: false
   },
   {
+    id: 'laravel-practical-exam-ecommerce',
+    courseFolderId: 'webdev3',
+    courseCode: 'IT-WD3',
+    courseTitle: 'Web Dev 3: Laravel Framework',
+    title: 'Practical Exam: Laravel 11 E-Commerce Storefront (100+ Database Items)',
+    badge: 'Practical Exam • Full-Stack Laravel',
+    phaseTag: 'Capstone Exam: E-Commerce & 100+ Seeded Products',
+    type: 'Graded Lab Task',
+    difficulty: 'Advanced',
+    status: 'active',
+    duration: '120 - 180 mins',
+    weekAlignment: 'Midterm / Final Practical Exam',
+    description: 'Build a complete Laravel 11 E-Commerce Storefront backed by a relational database seeded with AT LEAST 100 realistic product items across multiple categories. Includes Eloquent pagination (paginate(12)), search, category filtering, price sorting, product detail pages, session shopping cart, and an Admin Product CRUD dashboard.',
+    objectives: [
+      'Design normalized categories and products migrations with foreignId()->constrained()->cascadeOnDelete()',
+      'Use Laravel Factories and Database Seeders to populate at least 100 distinct products (verified via Product::count() >= 100 in Tinker)',
+      'Implement Storefront Catalog with Eloquent paginate(12), live search, category filter, and price sorting',
+      'Build Product Detail views (/products/{slug}) with related products and a working Session Shopping Cart',
+      'Develop an Admin Product CRUD dashboard (/admin/products) with @csrf protection, validation, and flash messages'
+    ],
+    deliverables: [
+      'Complete Laravel 11 E-Commerce GitHub repository (migrations, models, factory, seeder, controllers, Blade views)',
+      'Screenshot proof of php artisan tinker Product::count() >= 100',
+      'Screenshots of paginated storefront, search/filter results, shopping cart, and Admin CRUD'
+    ],
+    techStack: ['Laravel 11', 'Eloquent ORM', 'Factories & Seeders (100+)', 'Blade Engine', 'SQLite / MySQL'],
+    launchUrl: '/laravel/exam/',
+    actionText: 'Launch Practical Exam',
+    isExternal: true
+  },
+  {
     id: 'laravel-lab-part-3-eloquent',
     courseFolderId: 'webdev3',
     courseCode: 'IT-WD3',
