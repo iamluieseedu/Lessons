@@ -372,6 +372,105 @@ php artisan make:controller ProductController --resource`}
               Once your Core CRUD + Image Upload + 100 Products are complete, you may also add a Shopping Cart, Price Sorting, Stock Badges (&ldquo;Out of Stock&rdquo;), or a Dashboard Summary showing total items and categories.
             </p>
           </div>
+
+          {/* Starter CRUD Web Page with Table (Student customizes it from here!) */}
+          <div className="pt-2 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-extrabold text-slate-900">
+                Starter CRUD Web Page (Add Product Form + Product Table)
+              </h3>
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Starter Template — Customize Design &amp; Add Your Own Features!
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Create <code className="font-mono bg-slate-100 px-1 rounded">resources/views/products/index.blade.php</code> as your starting CRUD page with an Image Upload form and a Product Table. From here, you are free to redesign the UI, add your Storefront cards, Edit page, Search, and Category Filter however you want!
+            </p>
+            <CommandBox
+              id="starter-crud-blade"
+              title="resources/views/products/index.blade.php — Starter CRUD Form + Table"
+              code={`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce CRUD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-6 max-w-6xl mx-auto space-y-8">
+    <h1 class="text-2xl font-extrabold">My E-Commerce Product Manager</h1>
+
+    @if(session('success'))
+        <div class="p-3 rounded-lg bg-emerald-100 text-emerald-900 text-sm font-bold">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- CREATE: Upload Product + Image Form --}}
+    <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data"
+          class="bg-white p-5 rounded-xl border grid sm:grid-cols-2 gap-3">
+        @csrf
+        <input type="text" name="name" placeholder="Product Name" required class="border rounded-lg px-3 py-2 text-sm">
+        <select name="category_id" required class="border rounded-lg px-3 py-2 text-sm">
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}">{{ $category->name }}</option>
+            @endforeach
+        </select>
+        <input type="number" step="0.01" name="price" placeholder="Price" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="number" name="stock" placeholder="Stock" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="file" name="image" accept="image/*" required class="border rounded-lg px-3 py-2 text-sm sm:col-span-2">
+        <textarea name="description" placeholder="Product Description" required class="border rounded-lg px-3 py-2 text-sm sm:col-span-2"></textarea>
+        <button class="bg-rose-600 hover:bg-rose-500 text-white py-2 rounded-lg font-bold text-sm sm:col-span-2">
+            + Upload Product
+        </button>
+    </form>
+
+    {{-- READ / UPDATE / DELETE: Products Table --}}
+    <div class="bg-white rounded-xl border overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 font-bold uppercase text-slate-600">
+                <tr>
+                    <th class="p-3">Image</th>
+                    <th class="p-3">Product Name</th>
+                    <th class="p-3">Category</th>
+                    <th class="p-3">Price</th>
+                    <th class="p-3">Stock</th>
+                    <th class="p-3 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                @forelse($products as $product)
+                    <tr>
+                        <td class="p-3">
+                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
+                                 class="w-14 h-14 object-cover rounded-lg border">
+                        </td>
+                        <td class="p-3 font-bold">{{ $product->name }}</td>
+                        <td class="p-3">{{ $product->category->name }}</td>
+                        <td class="p-3 font-mono">₱{{ number_format($product->price, 2) }}</td>
+                        <td class="p-3">{{ $product->stock }}</td>
+                        <td class="p-3 text-right space-x-2">
+                            <a href="{{ route('products.edit', $product) }}" class="text-indigo-600 font-bold hover:underline">Edit</a>
+                            <form method="POST" action="{{ route('products.destroy', $product) }}" class="inline">
+                                @csrf @method('DELETE')
+                                <button class="text-rose-600 font-bold hover:underline">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="p-6 text-center text-slate-400">No products uploaded yet.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div>{{ $products->links() }}</div>
+</body>
+</html>`}
+            />
+          </div>
         </section>
 
         {/* STEP 4: UPLOAD 100+ PRODUCTS & VERIFY */}
@@ -407,6 +506,46 @@ php artisan serve
 # Verify total products and products with images in your database:
 php artisan tinker --execute="echo 'Total Products: ' . App\\Models\\Product::count() . PHP_EOL . 'With Images: ' . App\\Models\\Product::whereNotNull('image')->count();"`}
           />
+        </section>
+
+        {/* STEP 5: UPLOAD TO GITHUB SO THEY CAN SHARE */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-black flex items-center justify-center">
+              5
+            </span>
+            <span>Step 5: Upload Your E-Commerce Project to GitHub (So You Can Share It!)</span>
+          </h2>
+
+          <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div className="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+              <MousePointerClick className="w-4 h-4 text-sky-600" />
+              <span>How to Upload &amp; Share Your Project on GitHub (Exact Clicks):</span>
+            </div>
+            <ol className="list-decimal list-inside space-y-1 text-xs text-sky-950 leading-relaxed">
+              <li>Open Google Chrome and go to <strong>https://github.com</strong>, then sign in to your GitHub account.</li>
+              <li>At the top-right corner, click the <strong>+</strong> button &rarr; click <strong>New repository</strong>.</li>
+              <li>Under <strong>Repository name</strong>, type <code className="font-mono bg-white px-1 rounded">laravel-ecommerce</code>, keep it <strong>Public</strong> (so your instructor can open it), and click the green <strong>Create repository</strong> button.</li>
+              <li>Copy your new GitHub repository link (example: <code className="font-mono bg-white px-1 rounded">https://github.com/your-username/laravel-ecommerce.git</code>).</li>
+              <li>Go back to <strong>VS Code</strong> &rarr; open <strong>Terminal</strong> inside your <code className="font-mono bg-white px-1 rounded">my-ecommerce</code> folder &rarr; run the commands below (replace <code className="font-mono bg-white px-1 rounded">YOUR-USERNAME</code> with your real GitHub username!).</li>
+              <li>Refresh your GitHub page in Chrome to verify all your files are uploaded, then copy the page URL to submit and share!</li>
+            </ol>
+          </div>
+
+          <CommandBox
+            id="cmd-github"
+            title="Terminal — Upload Your Laravel E-Commerce Project to GitHub"
+            code={`git init
+git add .
+git commit -m "My Laravel 11 E-Commerce Practical Exam"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/laravel-ecommerce.git
+git push -u origin main`}
+          />
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
+            <strong>Good to Know:</strong> Laravel&apos;s built-in <code className="font-mono bg-white px-1 rounded border">.gitignore</code> automatically skips the huge <code className="font-mono bg-white px-1 rounded border">vendor/</code> folder and private <code className="font-mono bg-white px-1 rounded border">.env</code> file so your upload is fast and safe. Also export/include your SQLite file or <code className="font-mono bg-white px-1 rounded border">.sql</code> dump if your instructor asks to test your 100+ uploaded items directly!
+          </div>
         </section>
 
         {/* Interactive Progress Checklist */}
