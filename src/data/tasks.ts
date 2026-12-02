@@ -93,28 +93,28 @@ export const DEFAULT_TASKS: CourseTask[] = [
     courseFolderId: 'webdev3',
     courseCode: 'IT-WD3',
     courseTitle: 'Web Dev 3: Laravel Framework',
-    title: 'Practical Exam: Laravel 11 E-Commerce Storefront (100+ Database Items)',
+    title: 'Practical Exam: Laravel 11 E-Commerce Storefront (100+ Products with Images)',
     badge: 'Practical Exam • Full-Stack Laravel',
-    phaseTag: 'Capstone Exam: E-Commerce & 100+ Seeded Products',
+    phaseTag: 'Capstone Exam: E-Commerce CRUD & Image Upload',
     type: 'Graded Lab Task',
     difficulty: 'Advanced',
     status: 'active',
     duration: '120 - 180 mins',
     weekAlignment: 'Midterm / Final Practical Exam',
-    description: 'Build a complete Laravel 11 E-Commerce Storefront backed by a relational database seeded with AT LEAST 100 realistic product items across multiple categories. Includes Eloquent pagination (paginate(12)), search, category filtering, price sorting, product detail pages, session shopping cart, and an Admin Product CRUD dashboard.',
+    description: 'Build your own Laravel 11 E-Commerce Storefront with complete CRUD (Create, Read, Update, Delete) and real Image Upload. Students must personally upload at least 100 real products with images into their database (no fake seeder shortcuts) and design their own storefront UI.',
     objectives: [
-      'Design normalized categories and products migrations with foreignId()->constrained()->cascadeOnDelete()',
-      'Use Laravel Factories and Database Seeders to populate at least 100 distinct products (verified via Product::count() >= 100 in Tinker)',
-      'Implement Storefront Catalog with Eloquent paginate(12), live search, category filter, and price sorting',
-      'Build Product Detail views (/products/{slug}) with related products and a working Session Shopping Cart',
-      'Develop an Admin Product CRUD dashboard (/admin/products) with @csrf protection, validation, and flash messages'
+      'Create normalized categories and products tables with an image column storing uploaded photo paths',
+      'Configure php artisan storage:link and implement real Image Upload (multipart/form-data) on Create and Edit forms',
+      'Upload at least 100 real products WITH images into the database using your own Create form',
+      'Build Storefront Read views displaying uploaded images with Pagination, Search, Category Filter, and Product Details',
+      'Implement full Update (@method("PUT")) and Delete (@method("DELETE")) with @csrf protection and validation'
     ],
     deliverables: [
-      'Complete Laravel 11 E-Commerce GitHub repository (migrations, models, factory, seeder, controllers, Blade views)',
-      'Screenshot proof of php artisan tinker Product::count() >= 100',
-      'Screenshots of paginated storefront, search/filter results, shopping cart, and Admin CRUD'
+      'Original Laravel 11 E-Commerce GitHub repository (your own Controllers, Models, and Blade UI)',
+      'Proof of at least 100 student-uploaded products with images in the database',
+      'Screenshots of Storefront Catalog with real images, Add/Edit Image Upload form, and Pagination/Search'
     ],
-    techStack: ['Laravel 11', 'Eloquent ORM', 'Factories & Seeders (100+)', 'Blade Engine', 'SQLite / MySQL'],
+    techStack: ['Laravel 11', 'Eloquent ORM', 'Full CRUD', 'Image Upload (Storage)', 'Blade Engine', 'SQLite / MySQL'],
     launchUrl: '/laravel/exam/',
     actionText: 'Launch Practical Exam',
     isExternal: true

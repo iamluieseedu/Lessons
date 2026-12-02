@@ -16,20 +16,25 @@ import {
   Sparkles,
   AlertTriangle,
   FileCheck,
+  Image as ImageIcon,
+  PlusCircle,
+  Eye,
+  Pencil,
+  Trash2,
   Globe,
-  Lightbulb,
 } from 'lucide-react';
 
 const CHECKLIST_ITEMS = [
-  { id: 'setup', label: 'Created a brand-new Laravel 11 project folder called "laravel-ecommerce" and opened it in VS Code' },
-  { id: 'db', label: 'Checked the .env file so the database is ready (SQLite or MySQL)' },
-  { id: 'migrations', label: 'Edited both migration files (categories and products) inside database/migrations/' },
-  { id: 'models', label: 'Edited Category.php and Product.php inside app/Models/' },
-  { id: 'seeder100', label: 'Pasted ProductFactory.php and DatabaseSeeder.php, ran migrate:fresh --seed, and saw Products: 120 in Terminal' },
-  { id: 'controllers', label: 'Created ProductController, CartController, and AdminProductController inside app/Http/Controllers/' },
-  { id: 'routes', label: 'Updated routes/web.php with the Store, Cart, and Admin links' },
-  { id: 'views', label: 'Created the Blade HTML files inside resources/views/ and saw the store at http://127.0.0.1:8000' },
-  { id: 'submit', label: 'Tested Search, Filter, Pagination, Add to Cart, and Admin Add/Delete, then uploaded to GitHub' },
+  { id: 'setup', label: 'Created a fresh Laravel 11 project and opened it in VS Code' },
+  { id: 'db', label: 'Configured database connection in .env (SQLite or MySQL) and ran php artisan migrate' },
+  { id: 'storage', label: 'Ran php artisan storage:link so uploaded product images display properly in the browser' },
+  { id: 'tables', label: 'Created categories and products tables (with an image column to store each uploaded photo path)' },
+  { id: 'create', label: 'Built CREATE: Add Product form with real Image Upload (multipart/form-data + @csrf + validation)' },
+  { id: 'read', label: 'Built READ: Storefront Catalog displaying uploaded images, Pagination, Search, and Category Filter' },
+  { id: 'update', label: 'Built UPDATE: Edit Product page that updates details and allows replacing the product image' },
+  { id: 'delete', label: 'Built DELETE: Delete Product button (@method("DELETE") + @csrf) that removes the record' },
+  { id: 'items100', label: 'Uploaded AT LEAST 100 real products WITH images into the database by yourself (no fake seeder!)' },
+  { id: 'submit', label: 'Tested everything on php artisan serve and submitted GitHub repo + database/storefront proof' },
 ];
 
 export default function LaravelEcommerceExamPage() {
@@ -50,7 +55,7 @@ export default function LaravelEcommerceExamPage() {
   const completedCount = CHECKLIST_ITEMS.filter((item) => checked[item.id]).length;
   const progressPct = Math.round((completedCount / CHECKLIST_ITEMS.length) * 100);
 
-  const CodeBlock = ({ id, title, code }: { id: string; title: string; code: string }) => (
+  const CommandBox = ({ id, title, code }: { id: string; title: string; code: string }) => (
     <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 text-slate-100 shadow-sm">
       <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
         <span className="text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5">
@@ -70,7 +75,7 @@ export default function LaravelEcommerceExamPage() {
           ) : (
             <>
               <Copy className="w-3 h-3" />
-              <span>Copy Code</span>
+              <span>Copy</span>
             </>
           )}
         </button>
@@ -78,30 +83,6 @@ export default function LaravelEcommerceExamPage() {
       <pre className="p-4 text-xs font-mono leading-relaxed overflow-x-auto text-slate-200">
         <code>{code}</code>
       </pre>
-    </div>
-  );
-
-  const ClickGuide = ({ steps }: { steps: string[] }) => (
-    <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
-      <div className="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
-        <MousePointerClick className="w-4 h-4 text-sky-600" />
-        <span>What to Click (Follow in Exact Order):</span>
-      </div>
-      <ol className="list-decimal list-inside space-y-1 text-xs text-sky-950 leading-relaxed">
-        {steps.map((s, i) => (
-          <li key={i}>{s}</li>
-        ))}
-      </ol>
-    </div>
-  );
-
-  const AnalogyBox = ({ text }: { text: string }) => (
-    <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 flex items-start gap-2.5 leading-relaxed">
-      <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-      <div>
-        <strong>Simple Explanation: </strong>
-        {text}
-      </div>
     </div>
   );
 
@@ -119,7 +100,7 @@ export default function LaravelEcommerceExamPage() {
                 Web Dev 3: Practical Exam
               </span>
               <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
-                Laravel 11 E-Commerce • 100+ Items
+                Laravel 11 E-Commerce • CRUD + Image Upload
               </span>
             </div>
           </div>
@@ -148,90 +129,64 @@ export default function LaravelEcommerceExamPage() {
         <header className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              IT-WD3 • Practical Exam Guide
+              IT-WD3 • Practical Examination
             </span>
             <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              Beginner Step-by-Step • 100+ Products
+              100+ Real Products Uploaded by You (With Images)
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Build Your Own Online Store (E-Commerce) in Laravel 11 with 100+ Products
+            Laravel 11 E-Commerce Storefront with Image Upload &amp; Full CRUD
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-            Do not worry if you are new to Laravel! Just follow every numbered step below in exact order. Every step tells you <strong>what button to click</strong>, <strong>which folder to open</strong>, <strong>what code to paste</strong>, and <strong>what to do next</strong>. By the end, you will have a real online store with <strong>120 products in your database</strong>, Search, Category Filter, Shopping Cart, and an Admin Page!
+            Build your own <strong>E-Commerce Web Application</strong> in <strong>Laravel 11</strong>! You are free to choose your store theme (Shoes, Gadgets, Clothes, Food, Books, Gaming, etc.) and design your own layout. Your system must implement complete <strong>CRUD (Create, Read, Update, Delete) with real Image Upload</strong>, and you must personally upload <strong>at least 100 products with images</strong> into your database.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
               <div className="text-[10px] font-bold uppercase text-slate-400">Database Items</div>
               <div className="text-lg font-extrabold text-rose-300 font-mono">100+ Items</div>
-              <div className="text-[11px] text-slate-400">We will auto-create 120!</div>
+              <div className="text-[11px] text-slate-400">Uploaded by you</div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400">Tool Used</div>
-              <div className="text-lg font-extrabold text-sky-300 font-mono">VS Code</div>
-              <div className="text-[11px] text-slate-400">Laravel 11 + PHP 8.2+</div>
+              <div className="text-[10px] font-bold uppercase text-slate-400">Media Storage</div>
+              <div className="text-lg font-extrabold text-amber-300 font-mono">Image Upload</div>
+              <div className="text-[11px] text-slate-400">Saved in DB &amp; storage</div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400">Pages You Build</div>
-              <div className="text-lg font-extrabold text-emerald-300 font-mono">4 Pages</div>
-              <div className="text-[11px] text-slate-400">Shop, Detail, Cart, Admin</div>
+              <div className="text-[10px] font-bold uppercase text-slate-400">Core Feature</div>
+              <div className="text-lg font-extrabold text-emerald-300 font-mono">Full CRUD</div>
+              <div className="text-[11px] text-slate-400">Create, Read, Edit, Delete</div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400">Final Proof</div>
-              <div className="text-lg font-extrabold text-amber-300 font-mono">Tinker &ge; 100</div>
-              <div className="text-[11px] text-slate-400">Product::count()</div>
+              <div className="text-[10px] font-bold uppercase text-slate-400">Design &amp; Code</div>
+              <div className="text-lg font-extrabold text-sky-300 font-mono">Your Own</div>
+              <div className="text-[11px] text-slate-400">Custom UI &amp; Logic</div>
             </div>
           </div>
         </header>
 
-        {/* Visual Folder Map */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <FolderOpen className="w-5 h-5 text-rose-600" />
-            <span>Map of Folders You Will Open in VS Code</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600">
-            In Laravel, every file lives inside its own neat box (folder). Here is a simple map so you never get lost:
-          </p>
-          <div className="grid sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">database/migrations/</div>
-              <div className="text-slate-600 mt-0.5">Blueprints that create your empty database tables (like building empty store shelves).</div>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">app/Models/</div>
-              <div className="text-slate-600 mt-0.5">PHP files that talk to your database tables (Category.php and Product.php).</div>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">database/factories/ &amp; database/seeders/</div>
-              <div className="text-slate-600 mt-0.5">Robot helpers that fill your database with 120 fake products in 1 second!</div>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">app/Http/Controllers/</div>
-              <div className="text-slate-600 mt-0.5">The &ldquo;cashiers&rdquo; that handle Search, Filter, Add to Cart, and Admin buttons.</div>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">routes/web.php</div>
-              <div className="text-slate-600 mt-0.5">The street signs that connect a website URL (like /cart) to the right Controller.</div>
-            </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="font-mono font-bold text-rose-700">resources/views/</div>
-              <div className="text-slate-600 mt-0.5">The HTML Blade pages that your customers actually see in Google Chrome.</div>
-            </div>
+        {/* Strict Rule Banner */}
+        <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5 flex items-start gap-3 text-amber-950">
+          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="space-y-1 text-xs sm:text-sm leading-relaxed">
+            <div className="font-extrabold text-amber-900">Important Exam Rule: Upload Products Yourself (No Faker / No Auto-Seeder Shortcuts!)</div>
+            <p>
+              You must upload <strong>at least 100 real products with real images</strong> using your own Laravel Create Product form (and saved inside your database). Do not rely on fake random text generators. Your design, Blade templates, and controller logic are completely up to you!
+            </p>
           </div>
-        </section>
+        </div>
 
-        {/* STEP 1 */}
+        {/* STEP 1: PROJECT & STORAGE SETUP */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
                 1
               </span>
-              <span>Create Your New Laravel Project Folder</span>
+              <span>Step 1: Create Your Laravel Project &amp; Prepare Image Storage</span>
             </h2>
 
             <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
@@ -242,7 +197,7 @@ export default function LaravelEcommerceExamPage() {
                   dbTab === 'sqlite' ? 'bg-white text-rose-700 shadow-xs' : 'text-slate-600'
                 }`}
               >
-                SQLite (Easiest!)
+                SQLite
               </button>
               <button
                 type="button"
@@ -256,812 +211,210 @@ export default function LaravelEcommerceExamPage() {
             </div>
           </div>
 
-          <AnalogyBox text="Before we build our online store, we ask Composer to download a fresh, clean Laravel folder for us. Then we ask Artisan (Laravel's magic assistant) to automatically create our starter files so we don't have to create them by hand!" />
-
-          <ClickGuide
-            steps={[
-              'Open VS Code on your computer.',
-              'At the very top menu bar, click "Terminal" → click "New Terminal" (a black box will appear at the bottom).',
-              'Click "Copy Code" on the first box below, right-click inside the VS Code Terminal to paste it, and press Enter. Wait until it finishes downloading.',
-              'Next, at the top menu bar of VS Code, click "File" → click "Open Folder..." → select the new "laravel-ecommerce" folder → click "Select Folder".',
-              'Open "Terminal" → "New Terminal" again inside your new project, then paste and run the second command box below to create all your Models and Controllers.',
-            ]}
-          />
-
-          <CodeBlock
-            id="step1-create"
-            title="Command 1 — Download a Brand-New Laravel 11 Store Folder"
-            code={`composer create-project laravel/laravel laravel-ecommerce`}
-          />
-
-          <CodeBlock
-            id="step1-artisan"
-            title="Command 2 — Run INSIDE the laravel-ecommerce folder to generate starter files"
-            code={`php artisan make:model Category -mfs
-php artisan make:model Product -mfs
-php artisan make:controller ProductController
-php artisan make:controller CartController
-php artisan make:controller AdminProductController --resource`}
-          />
-
-          {dbTab === 'sqlite' ? (
-            <div className="space-y-2">
-              <p className="text-xs font-bold text-slate-700">
-                Check your <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">.env</code> file (click <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">.env</code> in the left sidebar of VS Code):
-              </p>
-              <CodeBlock
-                id="step1-sqlite"
-                title=".env — Make sure DB_CONNECTION says sqlite (Laravel 11 already sets this for you!)"
-                code={`DB_CONNECTION=sqlite`}
-              />
+          <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div className="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+              <MousePointerClick className="w-4 h-4 text-sky-600" />
+              <span>What to Click First:</span>
             </div>
-          ) : (
-            <div className="space-y-2">
-              <p className="text-xs font-bold text-slate-700">
-                If using XAMPP MySQL: open <strong>XAMPP Control Panel</strong> → click <strong>Start</strong> on MySQL → open <strong>phpMyAdmin</strong> → click <strong>New</strong> → create a database named <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">laravel_ecommerce</code> → then update your <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">.env</code> file:
-              </p>
-              <CodeBlock
-                id="step1-mysql"
-                title=".env — MySQL Settings"
-                code={`DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=laravel_ecommerce
-DB_USERNAME=root
-DB_PASSWORD=`}
-              />
-            </div>
-          )}
+            <ol className="list-decimal list-inside space-y-1 text-xs text-sky-950 leading-relaxed">
+              <li>Open <strong>VS Code</strong>.</li>
+              <li>Click <strong>Terminal</strong> at the top menu &rarr; click <strong>New Terminal</strong>.</li>
+              <li>Run the setup commands below to create your new Laravel project.</li>
+              <li>Click <strong>File</strong> &rarr; <strong>Open Folder...</strong> and open your new <code className="font-mono bg-white px-1 rounded">my-ecommerce</code> folder.</li>
+              <li>Open a new terminal inside your project folder and run <code className="font-mono bg-white px-1 rounded">php artisan storage:link</code> so uploaded images can be viewed in the browser.</li>
+            </ol>
+          </div>
+
+          <CommandBox
+            id="cmd-setup"
+            title="Terminal — Project Setup & Image Storage Link"
+            code={`composer create-project laravel/laravel my-ecommerce
+cd my-ecommerce
+
+# Link public/storage -> storage/app/public (REQUIRED for uploaded images!)
+php artisan storage:link`}
+          />
+
+          <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3.5 leading-relaxed">
+            {dbTab === 'sqlite' ? (
+              <>
+                <strong>Database Setup (SQLite):</strong> Click the <code className="font-mono bg-white px-1 rounded border">.env</code> file in VS Code and confirm <code className="font-mono bg-white px-1 rounded border">DB_CONNECTION=sqlite</code> is set.
+              </>
+            ) : (
+              <>
+                <strong>Database Setup (MySQL / XAMPP):</strong> Start <strong>MySQL</strong> in XAMPP Control Panel &rarr; open <strong>phpMyAdmin</strong> &rarr; create a new database (e.g. <code className="font-mono bg-white px-1 rounded border">my_ecommerce</code>) &rarr; update <code className="font-mono bg-white px-1 rounded border">DB_CONNECTION=mysql</code> and <code className="font-mono bg-white px-1 rounded border">DB_DATABASE=my_ecommerce</code> in your <code className="font-mono bg-white px-1 rounded border">.env</code> file.
+              </>
+            )}
+          </div>
         </section>
 
-        {/* STEP 2 */}
+        {/* STEP 2: DATABASE DESIGN */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
               2
             </span>
-            <span>Build Your Database Tables (Migrations)</span>
+            <span>Step 2: Create Your Database Tables &amp; Models</span>
           </h2>
 
-          <AnalogyBox text="Think of a Migration like drawing an Excel sheet with column titles (Name, Price, Stock, Picture) before typing any data. We need two tables: 'categories' (like Toys, Shoes, Gadgets) and 'products' (the 100+ items for sale)." />
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Use Artisan to generate your Models and Migrations (inside <code className="font-mono bg-slate-100 px-1 rounded">database/migrations/</code> and <code className="font-mono bg-slate-100 px-1 rounded">app/Models/</code>), then run <code className="font-mono bg-slate-100 px-1 rounded">php artisan migrate</code>.
+          </p>
 
-          <ClickGuide
-            steps={[
-              'Look at the left sidebar of VS Code (Explorer).',
-              'Click the folder "database" → click the folder "migrations".',
-              'Click the file whose name ends with "_create_categories_table.php".',
-              'Find the "Schema::create(...)" block inside up(), replace it with Box A below, and press Ctrl + S to Save.',
-              'Next, click the file ending with "_create_products_table.php", replace its "Schema::create(...)" block with Box B below, and press Ctrl + S to Save.',
-            ]}
+          <CommandBox
+            id="cmd-models"
+            title="Terminal — Generate Models, Migrations & Resource Controller"
+            code={`php artisan make:model Category -m
+php artisan make:model Product -m
+php artisan make:controller ProductController --resource`}
           />
 
-          <CodeBlock
-            id="step2-cat-mig"
-            title="Box A — Inside database/migrations/xxxx_create_categories_table.php (inside public function up())"
-            code={`Schema::create('categories', function (Blueprint $table) {
-    $table->id();
-    $table->string('name')->unique();
-    $table->string('slug')->unique();
-    $table->timestamps();
-});`}
-          />
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+              <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                <Database className="w-4 h-4 text-rose-600" />
+                <span>Table 1: categories</span>
+              </div>
+              <ul className="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                <li><code className="font-mono text-slate-900">id</code> (Primary Key)</li>
+                <li><code className="font-mono text-slate-900">name</code> (Category Name — e.g. Shoes, Electronics)</li>
+                <li><code className="font-mono text-slate-900">timestamps</code> (created_at, updated_at)</li>
+              </ul>
+            </div>
 
-          <CodeBlock
-            id="step2-prod-mig"
-            title="Box B — Inside database/migrations/xxxx_create_products_table.php (inside public function up())"
-            code={`Schema::create('products', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('category_id')->constrained()->cascadeOnDelete();
-    $table->string('sku', 32)->unique();
-    $table->string('name');
-    $table->string('slug')->unique();
-    $table->text('description');
-    $table->decimal('price', 10, 2);
-    $table->unsignedInteger('stock')->default(0);
-    $table->string('image_url')->nullable();
-    $table->boolean('is_featured')->default(false);
-    $table->enum('status', ['active', 'draft', 'out_of_stock'])->default('active');
-    $table->timestamps();
-});`}
-          />
+            <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-4 space-y-2">
+              <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-rose-600" />
+                <span>Table 2: products (Must Include Image Column!)</span>
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                <li><code className="font-mono text-slate-900">id</code> &amp; <code className="font-mono text-slate-900">category_id</code> (Foreign Key to categories)</li>
+                <li><code className="font-mono text-slate-900">name</code> (Product Name)</li>
+                <li><code className="font-mono text-slate-900">description</code> (Product Details)</li>
+                <li><code className="font-mono text-slate-900">price</code> (Decimal) &amp; <code className="font-mono text-slate-900">stock</code> (Integer)</li>
+                <li><code className="font-mono text-rose-700 font-bold">image</code> (Stores the uploaded image path in the database!)</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
-        {/* STEP 3 */}
+        {/* STEP 3: CORE CRUD FEATURES (STUDENT BUILDS THEIR OWN) */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
               3
             </span>
-            <span>Connect Your Tables Using Models</span>
+            <span>Step 3: Build the 4 Core CRUD Features (Your Own Code &amp; Design!)</span>
           </h2>
 
-          <AnalogyBox text="A Model is a friendly messenger that fetches rows from your database table. We also tell Laravel: 'One Category has many Products' and 'Each Product belongs to one Category'." />
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Organize your routes in <code className="font-mono bg-slate-100 px-1 rounded">routes/web.php</code>, your logic in <code className="font-mono bg-slate-100 px-1 rounded">app/Http/Controllers/</code>, and your pages in <code className="font-mono bg-slate-100 px-1 rounded">resources/views/</code>. Implement all four core CRUD operations below:
+          </p>
 
-          <ClickGuide
-            steps={[
-              'In the left sidebar of VS Code, click the folder "app" → click the folder "Models".',
-              'Click "Category.php". Press Ctrl + A (select all), press Backspace, paste Box A below, and press Ctrl + S to Save.',
-              'Click "Product.php". Press Ctrl + A, press Backspace, paste Box B below, and press Ctrl + S to Save.',
-            ]}
-          />
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
+              <div className="text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                <PlusCircle className="w-4 h-4 text-emerald-600" />
+                <span>C — Create (Upload Product + Image)</span>
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Create an &ldquo;Add New Product&rdquo; form with <code className="font-mono bg-white px-1 rounded border">enctype=&quot;multipart/form-data&quot;</code> and <code className="font-mono bg-white px-1 rounded border">@csrf</code>.</li>
+                <li>Include an <code className="font-mono bg-white px-1 rounded border">&lt;input type=&quot;file&quot; name=&quot;image&quot;&gt;</code> field for uploading the product picture.</li>
+                <li>Validate inputs (required name, price, stock, category, and valid image file: jpg, jpeg, png, webp).</li>
+                <li>Save the uploaded image file into public storage and save its path into the <code className="font-mono bg-white px-1 rounded border">products</code> database table.</li>
+              </ul>
+            </div>
 
-          <CodeBlock
-            id="step3-cat"
-            title="Box A — Replace EVERYTHING in app/Models/Category.php"
-            code={`<?php
+            <div className="rounded-2xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+              <div className="text-sm font-extrabold text-sky-900 flex items-center gap-2">
+                <Eye className="w-4 h-4 text-sky-600" />
+                <span>R — Read (Storefront Catalog &amp; Product Detail)</span>
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Display your uploaded products in a clean E-Commerce grid showing each product&apos;s real uploaded image, name, category, price, and stock.</li>
+                <li>Use <strong>Pagination</strong> (e.g. 12 or 16 products per page) so your 100+ items load neatly across pages.</li>
+                <li>Add a <strong>Search Bar</strong> and <strong>Category Filter</strong> so shoppers can find items easily.</li>
+                <li>Clicking a product opens its <strong>Product Detail Page</strong> with full description and photo.</li>
+              </ul>
+            </div>
 
-namespace App\\Models;
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+              <div className="text-sm font-extrabold text-amber-900 flex items-center gap-2">
+                <Pencil className="w-4 h-4 text-amber-600" />
+                <span>U — Update (Edit Product &amp; Replace Image)</span>
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Add an &ldquo;Edit&rdquo; button that opens a form pre-filled with the product&apos;s current values and current photo preview.</li>
+                <li>Use <code className="font-mono bg-white px-1 rounded border">@csrf</code> and <code className="font-mono bg-white px-1 rounded border">@method(&apos;PUT&apos;)</code>.</li>
+                <li>Allow updating the name, price, stock, category, description, and optionally uploading a new image (keep the old image if no new file is chosen).</li>
+              </ul>
+            </div>
 
-use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
-use Illuminate\\Database\\Eloquent\\Model;
+            <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-4 space-y-2">
+              <div className="text-sm font-extrabold text-rose-900 flex items-center gap-2">
+                <Trash2 className="w-4 h-4 text-rose-600" />
+                <span>D — Delete (Remove Product)</span>
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Add a &ldquo;Delete&rdquo; button using a form with <code className="font-mono bg-white px-1 rounded border">@csrf</code> and <code className="font-mono bg-white px-1 rounded border">@method(&apos;DELETE&apos;)</code>.</li>
+                <li>Delete the product record from the database (and remove its old image file from storage).</li>
+                <li>Redirect back with a clear success message (e.g. &ldquo;Product deleted successfully&rdquo;).</li>
+              </ul>
+            </div>
+          </div>
 
-class Category extends Model
-{
-    use HasFactory;
-
-    protected $fillable = ['name', 'slug'];
-
-    public function products()
-    {
-        return $this->hasMany(Product::class);
-    }
-}`}
-          />
-
-          <CodeBlock
-            id="step3-prod"
-            title="Box B — Replace EVERYTHING in app/Models/Product.php"
-            code={`<?php
-
-namespace App\\Models;
-
-use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
-use Illuminate\\Database\\Eloquent\\Model;
-
-class Product extends Model
-{
-    use HasFactory;
-
-    protected $fillable = [
-        'category_id', 'sku', 'name', 'slug',
-        'description', 'price', 'stock', 'image_url',
-        'is_featured', 'status',
-    ];
-
-    protected function casts(): array
-    {
-        return [
-            'price' => 'decimal:2',
-            'is_featured' => 'boolean',
-        ];
-    }
-
-    public function category()
-    {
-        return $this->belongsTo(Category::class);
-    }
-}`}
-          />
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700 space-y-1">
+            <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+              <FolderOpen className="w-4 h-4 text-rose-600" />
+              <span>Optional Bonus Features (Up to You!):</span>
+            </div>
+            <p>
+              Once your Core CRUD + Image Upload + 100 Products are complete, you may also add a Shopping Cart, Price Sorting, Stock Badges (&ldquo;Out of Stock&rdquo;), or a Dashboard Summary showing total items and categories.
+            </p>
+          </div>
         </section>
 
-        {/* STEP 4: 100+ ITEMS */}
+        {/* STEP 4: UPLOAD 100+ PRODUCTS & VERIFY */}
         <section className="bg-white rounded-3xl border-2 border-rose-200 p-6 sm:p-8 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
-                4
-              </span>
-              <span>Auto-Fill Your Database with 120 Products (100+ Required!)</span>
-            </h2>
-            <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">
-              120 Items in 1 Second!
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
+              4
             </span>
+            <span>Step 4: Upload At Least 100 Products With Images &amp; Test Your Store</span>
+          </h2>
+
+          <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div className="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+              <MousePointerClick className="w-4 h-4 text-sky-600" />
+              <span>What to Do Next:</span>
+            </div>
+            <ol className="list-decimal list-inside space-y-1 text-xs text-sky-950 leading-relaxed">
+              <li>Start your Laravel server in VS Code Terminal by running <code className="font-mono bg-white px-1 rounded">php artisan serve</code>.</li>
+              <li>Open Google Chrome and go to <code className="font-mono bg-white px-1 rounded">http://127.0.0.1:8000</code>.</li>
+              <li>Open your <strong>Add Product</strong> page and upload <strong>at least 100 products</strong>, each with a real image, category, name, price, stock, and description.</li>
+              <li>Verify that all 100+ images load cleanly on your Storefront Catalog (no broken image icons!).</li>
+              <li>Test <strong>Edit</strong> and <strong>Delete</strong> on a test product to prove full CRUD works.</li>
+              <li>Run the Tinker verification command below and take a screenshot showing <strong>100 or more products</strong> in your database.</li>
+            </ol>
           </div>
 
-          <AnalogyBox text="Typing 100 products one by one would take all day! Instead, we build a Factory (a toy-making machine that invents product names, prices, and pictures) and a Seeder (a button that tells the machine: 'Make 12 products for each of our 10 categories = 120 products!')." />
+          <CommandBox
+            id="cmd-verify"
+            title="Terminal — Run Server & Verify You Have 100+ Products With Images"
+            code={`# Start your website
+php artisan serve
 
-          <ClickGuide
-            steps={[
-              'In VS Code left sidebar, open "database" → "factories" → click "ProductFactory.php".',
-              'Press Ctrl + A → Backspace → paste Box A below → press Ctrl + S to Save.',
-              'Next, open "database" → "seeders" → click "DatabaseSeeder.php".',
-              'Press Ctrl + A → Backspace → paste Box B below → press Ctrl + S to Save.',
-              'Click inside the VS Code Terminal at the bottom, paste Box C below, and press Enter. You should see "Categories: 10" and "Products: 120"!',
-            ]}
-          />
-
-          <CodeBlock
-            id="step4-factory"
-            title="Box A — Replace EVERYTHING in database/factories/ProductFactory.php"
-            code={`<?php
-
-namespace Database\\Factories;
-
-use App\\Models\\Category;
-use Illuminate\\Database\\Eloquent\\Factories\\Factory;
-use Illuminate\\Support\\Str;
-
-class ProductFactory extends Factory
-{
-    public function definition(): array
-    {
-        $adjectives = ['Pro', 'Ultra', 'Air', 'Max', 'Slim', 'Neo', 'Classic', 'Studio', 'Elite', 'Smart'];
-        $nouns = ['Headphones', 'Keyboard', 'Sneakers', 'Backpack', 'Watch', 'Lamp', 'Monitor', 'Jacket', 'Mouse', 'Bottle'];
-
-        $name = fake()->randomElement($adjectives) . ' ' . fake()->randomElement($nouns) . ' ' . fake()->bothify('##?');
-        $stock = fake()->numberBetween(0, 85);
-
-        return [
-            'category_id' => Category::inRandomOrder()->value('id') ?? Category::factory(),
-            'sku'         => 'SKU-' . strtoupper(Str::random(3)) . '-' . fake()->unique()->numberBetween(1000, 9999),
-            'name'        => $name,
-            'slug'        => Str::slug($name) . '-' . fake()->unique()->numberBetween(100, 99999),
-            'description' => fake()->paragraphs(2, true),
-            'price'       => fake()->randomFloat(2, 149, 24999),
-            'stock'       => $stock,
-            'image_url'   => 'https://picsum.photos/seed/' . fake()->unique()->numberBetween(1, 99999) . '/600/450',
-            'is_featured' => fake()->boolean(20),
-            'status'      => $stock === 0 ? 'out_of_stock' : 'active',
-        ];
-    }
-}`}
-          />
-
-          <CodeBlock
-            id="step4-seeder"
-            title="Box B — Replace EVERYTHING in database/seeders/DatabaseSeeder.php"
-            code={`<?php
-
-namespace Database\\Seeders;
-
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Illuminate\\Database\\Seeder;
-use Illuminate\\Support\\Str;
-
-class DatabaseSeeder extends Seeder
-{
-    public function run(): void
-    {
-        $categories = [
-            'Electronics', 'Computers & Laptops', 'Mobile Accessories',
-            'Audio & Headphones', 'Gaming Gear', 'Men\\'s Fashion',
-            'Women\\'s Fashion', 'Home & Living', 'Sports & Fitness', 'School & Office',
-        ];
-
-        foreach ($categories as $catName) {
-            $category = Category::create([
-                'name' => $catName,
-                'slug' => Str::slug($catName),
-            ]);
-
-            // 10 categories x 12 items = 120 items in the database!
-            Product::factory()->count(12)->create([
-                'category_id' => $category->id,
-            ]);
-        }
-    }
-}`}
-          />
-
-          <CodeBlock
-            id="step4-verify"
-            title="Box C — Paste in VS Code Terminal to Build Tables, Seed 120 Items & Check Count"
-            code={`php artisan migrate:fresh --seed
-php artisan tinker --execute="echo 'Categories: ' . App\\Models\\Category::count() . PHP_EOL . 'Products: ' . App\\Models\\Product::count();"`}
-          />
-
-          <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-            <div>
-              <strong>Take a Screenshot Now!</strong> When Terminal prints <code className="font-mono font-bold bg-emerald-100 px-1 rounded">Categories: 10</code> and <code className="font-mono font-bold bg-emerald-100 px-1 rounded">Products: 120</code>, take a screenshot as proof that your database has more than 100 items!
-            </div>
-          </div>
-        </section>
-
-        {/* STEP 5: CONTROLLERS */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
-              5
-            </span>
-            <span>Add the Brain of Your Store (Controllers)</span>
-          </h2>
-
-          <AnalogyBox text="Controllers are like store workers. ProductController finds products when someone searches or clicks a page number (showing 12 items per page so it stays fast). CartController remembers what items the shopper put in their basket. AdminProductController lets you add or delete items." />
-
-          <ClickGuide
-            steps={[
-              'In VS Code left sidebar, open "app" → "Http" → "Controllers".',
-              'Click "ProductController.php" → Ctrl + A → Backspace → paste Box A → Ctrl + S.',
-              'Click "CartController.php" → Ctrl + A → Backspace → paste Box B → Ctrl + S.',
-              'Click "AdminProductController.php" → Ctrl + A → Backspace → paste Box C → Ctrl + S.',
-            ]}
-          />
-
-          <CodeBlock
-            id="step5-prod-ctrl"
-            title="Box A — Replace EVERYTHING in app/Http/Controllers/ProductController.php"
-            code={`<?php
-
-namespace App\\Http\\Controllers;
-
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Illuminate\\Http\\Request;
-
-class ProductController extends Controller
-{
-    public function index(Request $request)
-    {
-        $query = Product::with('category')->where('status', '!=', 'draft');
-
-        if ($search = $request->input('q')) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('sku', 'like', "%{$search}%");
-            });
-        }
-
-        if ($categorySlug = $request->input('category')) {
-            $query->whereHas('category', fn ($q) => $q->where('slug', $categorySlug));
-        }
-
-        match ($request->input('sort')) {
-            'price_asc'  => $query->orderBy('price', 'asc'),
-            'price_desc' => $query->orderBy('price', 'desc'),
-            default      => $query->latest(),
-        };
-
-        return view('products.index', [
-            'products'   => $query->paginate(12)->withQueryString(),
-            'categories' => Category::withCount('products')->get(),
-            'totalItems' => Product::count(),
-        ]);
-    }
-
-    public function show(Product $product)
-    {
-        $related = Product::where('category_id', $product->category_id)
-            ->where('id', '!=', $product->id)
-            ->take(4)
-            ->get();
-
-        return view('products.show', compact('product', 'related'));
-    }
-}`}
-          />
-
-          <CodeBlock
-            id="step5-cart-ctrl"
-            title="Box B — Replace EVERYTHING in app/Http/Controllers/CartController.php"
-            code={`<?php
-
-namespace App\\Http\\Controllers;
-
-use App\\Models\\Product;
-use Illuminate\\Http\\Request;
-
-class CartController extends Controller
-{
-    public function index()
-    {
-        $cart = session()->get('cart', []);
-        $grandTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['qty']);
-        return view('cart.index', compact('cart', 'grandTotal'));
-    }
-
-    public function add(Product $product)
-    {
-        $cart = session()->get('cart', []);
-        if (isset($cart[$product->id])) {
-            $cart[$product->id]['qty']++;
-        } else {
-            $cart[$product->id] = [
-                'id'        => $product->id,
-                'name'      => $product->name,
-                'price'     => (float) $product->price,
-                'image_url' => $product->image_url,
-                'qty'       => 1,
-            ];
-        }
-        session()->put('cart', $cart);
-        return back()->with('success', $product->name . ' added to your cart!');
-    }
-
-    public function update(Request $request, Product $product)
-    {
-        $cart = session()->get('cart', []);
-        $qty = max(1, (int) $request->input('qty', 1));
-        if (isset($cart[$product->id])) {
-            $cart[$product->id]['qty'] = $qty;
-            session()->put('cart', $cart);
-        }
-        return back()->with('success', 'Cart quantity updated!');
-    }
-
-    public function remove(Product $product)
-    {
-        $cart = session()->get('cart', []);
-        unset($cart[$product->id]);
-        session()->put('cart', $cart);
-        return back()->with('success', 'Item removed from cart.');
-    }
-
-    public function checkout()
-    {
-        session()->forget('cart');
-        return redirect()->route('shop.index')->with('success', 'Order placed! Thank you for shopping!');
-    }
-}`}
-          />
-
-          <CodeBlock
-            id="step5-admin-ctrl"
-            title="Box C — Replace EVERYTHING in app/Http/Controllers/AdminProductController.php"
-            code={`<?php
-
-namespace App\\Http\\Controllers;
-
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Str;
-
-class AdminProductController extends Controller
-{
-    public function index()
-    {
-        $products = Product::with('category')->latest()->paginate(15);
-        $categories = Category::all();
-        return view('admin.products.index', compact('products', 'categories'));
-    }
-
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:255',
-            'price'       => 'required|numeric|min:1',
-            'stock'       => 'required|integer|min:0',
-            'description' => 'required|string',
-        ]);
-
-        Product::create([
-            ...$data,
-            'sku'       => 'SKU-' . strtoupper(Str::random(3)) . '-' . rand(1000, 9999),
-            'slug'      => Str::slug($data['name']) . '-' . rand(100, 99999),
-            'image_url' => 'https://picsum.photos/seed/' . rand(1, 99999) . '/600/450',
-            'status'    => $data['stock'] > 0 ? 'active' : 'out_of_stock',
-        ]);
-
-        return back()->with('success', 'New product added to database!');
-    }
-
-    public function destroy(Product $product)
-    {
-        $product->delete();
-        return back()->with('success', 'Product deleted.');
-    }
-}`}
+# Verify total products and products with images in your database:
+php artisan tinker --execute="echo 'Total Products: ' . App\\Models\\Product::count() . PHP_EOL . 'With Images: ' . App\\Models\\Product::whereNotNull('image')->count();"`}
           />
         </section>
 
-        {/* STEP 6: ROUTES */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
-              6
-            </span>
-            <span>Connect Your Website Links (routes/web.php)</span>
-          </h2>
-
-          <AnalogyBox text="routes/web.php is like a reception desk. When a visitor types /cart or /admin/products in Chrome, this file tells Laravel which Controller should answer." />
-
-          <ClickGuide
-            steps={[
-              'In VS Code left sidebar, click the folder "routes" → click "web.php".',
-              'Press Ctrl + A → Backspace → paste the code below → press Ctrl + S to Save.',
-            ]}
-          />
-
-          <CodeBlock
-            id="step6-routes"
-            title="Replace EVERYTHING in routes/web.php"
-            code={`<?php
-
-use Illuminate\\Support\\Facades\\Route;
-use App\\Http\\Controllers\\ProductController;
-use App\\Http\\Controllers\\CartController;
-use App\\Http\\Controllers\\AdminProductController;
-
-// Storefront Home & Product Detail
-Route::get('/', [ProductController::class, 'index'])->name('shop.index');
-Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('shop.show');
-
-// Shopping Cart
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
-Route::patch('/cart/update/{product}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
-Route::post('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
-
-// Admin Product Manager
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('products', AdminProductController::class)->only(['index', 'store', 'destroy']);
-});`}
-          />
-        </section>
-
-        {/* STEP 7: BLADE VIEWS */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center">
-              7
-            </span>
-            <span>Create Your Store Web Pages (Blade Views)</span>
-          </h2>
-
-          <AnalogyBox text="Now we make the actual web pages that people see and click! We will create 1 shared navigation layout (app.blade.php) plus 4 pages: Shop Catalog, Product Detail, Shopping Cart, and Admin Dashboard." />
-
-          <ClickGuide
-            steps={[
-              'In VS Code left sidebar, click "resources" → click "views".',
-              'Right-click on "views" → click "New Folder" → type "layouts". Right-click "layouts" → "New File" → type "app.blade.php" → paste Box A → Ctrl + S.',
-              'Right-click on "views" → "New Folder" → type "products". Inside "products", create "index.blade.php" (Box B) and "show.blade.php" (Box C).',
-              'Right-click on "views" → "New Folder" → type "cart". Inside "cart", create "index.blade.php" (Box D).',
-              'Right-click on "views" → "New Folder" → type "admin" → inside "admin" create folder "products" → inside it create "index.blade.php" (Box E).',
-            ]}
-          />
-
-          <CodeBlock
-            id="step7-layout"
-            title="Box A — resources/views/layouts/app.blade.php (Shared Top Navbar)"
-            code={`<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Laravel E-Commerce Store</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
-    <nav class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <a href="{{ route('shop.index') }}" class="font-extrabold text-lg">🛍️ My Laravel Store</a>
-        <div class="flex items-center gap-4 text-sm font-semibold">
-            <a href="{{ route('shop.index') }}" class="hover:text-rose-300">Shop</a>
-            <a href="{{ route('cart.index') }}" class="hover:text-rose-300">
-                Cart ({{ collect(session('cart', []))->sum('qty') }})
-            </a>
-            <a href="{{ route('admin.products.index') }}" class="bg-rose-600 px-3 py-1 rounded-lg hover:bg-rose-500">Admin</a>
-        </div>
-    </nav>
-
-    <main class="max-w-6xl mx-auto px-4 py-8">
-        @if(session('success'))
-            <div class="mb-6 p-3 rounded-xl bg-emerald-100 text-emerald-900 font-semibold text-sm">
-                ✅ {{ session('success') }}
-            </div>
-        @endif
-        @yield('content')
-    </main>
-</body>
-</html>`}
-          />
-
-          <CodeBlock
-            id="step7-shop"
-            title="Box B — resources/views/products/index.blade.php (Storefront with Search, Filter & 12-per-Page Pagination)"
-            code={`@extends('layouts.app')
-@section('content')
-<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-    <div>
-        <h1 class="text-2xl font-extrabold">Store Catalog</h1>
-        <p class="text-sm text-slate-500">Total Products in Database: <strong>{{ $totalItems }}</strong></p>
-    </div>
-
-    <form method="GET" action="{{ route('shop.index') }}" class="flex flex-wrap gap-2">
-        <input type="text" name="q" value="{{ request('q') }}" placeholder="Search product or SKU..."
-               class="border rounded-lg px-3 py-1.5 text-sm">
-        <select name="category" class="border rounded-lg px-3 py-1.5 text-sm">
-            <option value="">All Categories</option>
-            @foreach($categories as $cat)
-                <option value="{{ $cat->slug }}" @selected(request('category') === $cat->slug)>
-                    {{ $cat->name }} ({{ $cat->products_count }})
-                </option>
-            @endforeach
-        </select>
-        <select name="sort" class="border rounded-lg px-3 py-1.5 text-sm">
-            <option value="latest">Newest</option>
-            <option value="price_asc" @selected(request('sort') === 'price_asc')>Price: Low to High</option>
-            <option value="price_desc" @selected(request('sort') === 'price_desc')>Price: High to Low</option>
-        </select>
-        <button class="bg-slate-900 text-white px-4 py-1.5 rounded-lg text-sm font-bold">Filter</button>
-    </form>
-</div>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-    @foreach($products as $product)
-        <div class="bg-white rounded-2xl border overflow-hidden shadow-sm flex flex-col">
-            <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="h-40 w-full object-cover">
-            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                <div>
-                    <span class="text-[11px] font-bold text-rose-600 uppercase">{{ $product->category->name }}</span>
-                    <a href="{{ route('shop.show', $product->slug) }}" class="block font-bold text-slate-900 hover:underline mt-0.5">
-                        {{ $product->name }}
-                    </a>
-                    <div class="text-lg font-extrabold text-emerald-700 mt-1">₱{{ number_format($product->price, 2) }}</div>
-                </div>
-                <form method="POST" action="{{ route('cart.add', $product) }}">
-                    @csrf
-                    <button class="w-full bg-rose-600 hover:bg-rose-500 text-white py-1.5 rounded-lg text-xs font-bold">
-                        + Add to Cart
-                    </button>
-                </form>
-            </div>
-        </div>
-    @endforeach
-</div>
-
-<div class="mt-8">{{ $products->links() }}</div>
-@endsection`}
-          />
-
-          <CodeBlock
-            id="step7-show"
-            title="Box C — resources/views/products/show.blade.php (Single Product Detail Page)"
-            code={`@extends('layouts.app')
-@section('content')
-<a href="{{ route('shop.index') }}" class="text-sm text-rose-600 font-bold hover:underline">&larr; Back to Shop</a>
-
-<div class="mt-4 bg-white rounded-2xl border p-6 grid md:grid-cols-2 gap-8">
-    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="rounded-xl w-full h-72 object-cover">
-    <div class="space-y-4">
-        <span class="text-xs font-bold uppercase text-rose-600">{{ $product->category->name }} • {{ $product->sku }}</span>
-        <h1 class="text-3xl font-extrabold">{{ $product->name }}</h1>
-        <div class="text-2xl font-black text-emerald-700">₱{{ number_format($product->price, 2) }}</div>
-        <p class="text-sm text-slate-600 leading-relaxed">{{ $product->description }}</p>
-        <div class="text-xs font-bold">Stock Available: {{ $product->stock }}</div>
-        <form method="POST" action="{{ route('cart.add', $product) }}">
-            @csrf
-            <button class="bg-rose-600 hover:bg-rose-500 text-white px-6 py-2.5 rounded-xl font-bold text-sm">
-                + Add to Cart
-            </button>
-        </form>
-    </div>
-</div>
-@endsection`}
-          />
-
-          <CodeBlock
-            id="step7-cart"
-            title="Box D — resources/views/cart/index.blade.php (Shopping Cart Page)"
-            code={`@extends('layouts.app')
-@section('content')
-<h1 class="text-2xl font-extrabold mb-6">Your Shopping Cart</h1>
-
-@if(empty($cart))
-    <p class="text-slate-500">Your cart is empty. <a href="{{ route('shop.index') }}" class="text-rose-600 font-bold underline">Go shopping!</a></p>
-@else
-    <div class="bg-white rounded-2xl border divide-y">
-        @foreach($cart as $id => $item)
-            <div class="p-4 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <div class="font-bold">{{ $item['name'] }}</div>
-                    <div class="text-xs text-slate-500">₱{{ number_format($item['price'], 2) }} each</div>
-                </div>
-                <div class="flex items-center gap-3">
-                    <form method="POST" action="{{ route('cart.update', $id) }}" class="flex items-center gap-1">
-                        @csrf @method('PATCH')
-                        <input type="number" name="qty" value="{{ $item['qty'] }}" min="1" class="w-16 border rounded px-2 py-1 text-sm">
-                        <button class="bg-slate-200 px-2.5 py-1 rounded text-xs font-bold">Update</button>
-                    </form>
-                    <form method="POST" action="{{ route('cart.remove', $id) }}">
-                        @csrf @method('DELETE')
-                        <button class="text-rose-600 text-xs font-bold hover:underline">Remove</button>
-                    </form>
-                </div>
-            </div>
-        @endforeach
-    </div>
-
-    <div class="mt-6 flex items-center justify-between bg-slate-900 text-white p-5 rounded-2xl">
-        <div class="text-lg font-extrabold">Grand Total: ₱{{ number_format($grandTotal, 2) }}</div>
-        <form method="POST" action="{{ route('cart.checkout') }}">
-            @csrf
-            <button class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2 rounded-xl font-extrabold text-sm">
-                Checkout Now
-            </button>
-        </form>
-    </div>
-@endif
-@endsection`}
-          />
-
-          <CodeBlock
-            id="step7-admin"
-            title="Box E — resources/views/admin/products/index.blade.php (Admin Add & Delete Products)"
-            code={`@extends('layouts.app')
-@section('content')
-<h1 class="text-2xl font-extrabold mb-6">Admin Product Manager</h1>
-
-<form method="POST" action="{{ route('admin.products.store') }}" class="bg-white p-5 rounded-2xl border mb-8 grid sm:grid-cols-2 gap-3">
-    @csrf
-    <input name="name" placeholder="Product Name" required class="border rounded-lg px-3 py-2 text-sm">
-    <select name="category_id" required class="border rounded-lg px-3 py-2 text-sm">
-        @foreach($categories as $cat)
-            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-        @endforeach
-    </select>
-    <input name="price" type="number" step="0.01" placeholder="Price (e.g. 499.00)" required class="border rounded-lg px-3 py-2 text-sm">
-    <input name="stock" type="number" placeholder="Stock (e.g. 25)" required class="border rounded-lg px-3 py-2 text-sm">
-    <textarea name="description" placeholder="Short description..." required class="border rounded-lg px-3 py-2 text-sm sm:col-span-2"></textarea>
-    <button class="bg-rose-600 text-white py-2 rounded-lg font-bold text-sm sm:col-span-2">+ Save New Product</button>
-</form>
-
-<div class="bg-white rounded-2xl border overflow-hidden">
-    <table class="w-full text-left text-xs">
-        <thead class="bg-slate-100 font-bold">
-            <tr><th class="p-3">SKU</th><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Price</th><th class="p-3">Action</th></tr>
-        </thead>
-        <tbody class="divide-y">
-            @foreach($products as $p)
-                <tr>
-                    <td class="p-3 font-mono">{{ $p->sku }}</td>
-                    <td class="p-3 font-bold">{{ $p->name }}</td>
-                    <td class="p-3">{{ $p->category->name }}</td>
-                    <td class="p-3">₱{{ number_format($p->price, 2) }}</td>
-                    <td class="p-3">
-                        <form method="POST" action="{{ route('admin.products.destroy', $p) }}">
-                            @csrf @method('DELETE')
-                            <button class="text-rose-600 font-bold hover:underline">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
-<div class="mt-4">{{ $products->links() }}</div>
-@endsection`}
-          />
-        </section>
-
-        {/* STEP 8: RUN & TEST */}
-        <section className="bg-white rounded-3xl border-2 border-emerald-200 p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-black flex items-center justify-center">
-              8
-            </span>
-            <span>Turn On Your Store &amp; Test Every Button!</span>
-          </h2>
-
-          <ClickGuide
-            steps={[
-              'Click inside the VS Code Terminal at the bottom.',
-              'Type "php artisan serve" and press Enter.',
-              'Open Google Chrome and go to: http://127.0.0.1:8000',
-              'Check that it says "Total Products in Database: 120" and click Page 2, Page 3 at the bottom!',
-              'Try typing a word in the Search box, pick a Category, and click "Filter".',
-              'Click "+ Add to Cart" on any item, then click "Cart" at the top bar and try "Checkout Now".',
-              'Click "Admin" at the top bar, add 1 brand-new product of your own, and verify it appears!',
-            ]}
-          />
-
-          <CodeBlock
-            id="step8-serve"
-            title="Terminal — Start Your Local Laravel Server"
-            code={`php artisan serve
-# Then open Google Chrome and visit: http://127.0.0.1:8000`}
-          />
-        </section>
-
-        {/* Interactive Exam Checklist */}
+        {/* Interactive Progress Checklist */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <ClipboardCheck className="w-5 h-5 text-emerald-600" />
-              <span>Your Step-by-Step Progress Checklist</span>
+              <span>Student Exam Progress Checklist</span>
             </h2>
             <span className="text-xs font-mono font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
               {completedCount} / {CHECKLIST_ITEMS.length} ({progressPct}%)
@@ -1115,34 +468,34 @@ Route::prefix('admin')->name('admin.')->group(function () {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
-                  <th className="py-2.5 px-3 font-extrabold">Part</th>
-                  <th className="py-2.5 px-3 font-extrabold">What Must Work</th>
+                  <th className="py-2.5 px-3 font-extrabold">Area</th>
+                  <th className="py-2.5 px-3 font-extrabold">Expected Output</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">Database &amp; Models</td>
-                  <td className="py-2.5 px-3 text-slate-600">Both categories and products tables exist and are connected with Category &amp; Product models.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">Database &amp; Image Column</td>
+                  <td className="py-2.5 px-3 text-slate-600">Working categories &amp; products tables with an image column saving real uploaded file paths.</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">At Least 100 Products</td>
-                  <td className="py-2.5 px-3 text-slate-600">Running Product::count() in Tinker shows 100 or more products seeded automatically.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">100+ Student-Uploaded Products</td>
+                  <td className="py-2.5 px-3 text-slate-600">At least 100 real products uploaded by the student with real images (verified in database &amp; storefront).</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">Storefront Catalog</td>
-                  <td className="py-2.5 px-3 text-slate-600">Products show 12 per page with working Page 1/2/3 buttons, Search, Category Filter, and Price Sort.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">Create + Image Upload</td>
+                  <td className="py-2.5 px-3 text-slate-600">Adding a new product uploads the image to storage, saves it to the database, and displays it immediately.</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">Product Detail &amp; Cart</td>
-                  <td className="py-2.5 px-3 text-slate-600">Clicking a product opens its detail page; Add to Cart, Update Quantity, Remove, and Checkout all work.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">Read (Storefront &amp; Detail)</td>
+                  <td className="py-2.5 px-3 text-slate-600">Clean product grid with real images, working Pagination, Search, Category Filter, and Product Detail page.</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">Admin Page</td>
-                  <td className="py-2.5 px-3 text-slate-600">You can add a new product and delete a product safely using @csrf.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">Update &amp; Delete</td>
+                  <td className="py-2.5 px-3 text-slate-600">Editing updates product info/image; Deleting removes the product cleanly using @csrf &amp; @method.</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-slate-900">GitHub Submission</td>
-                  <td className="py-2.5 px-3 text-slate-600">Your finished project is uploaded to GitHub along with screenshots of your store and Tinker count.</td>
+                  <td className="py-2.5 px-3 font-bold text-slate-900">Originality &amp; Submission</td>
+                  <td className="py-2.5 px-3 text-slate-600">Your own Blade UI design and code pushed to GitHub along with database &amp; browser screenshots.</td>
                 </tr>
               </tbody>
             </table>
@@ -1154,10 +507,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
           <div className="space-y-1">
             <div className="text-xs font-extrabold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
               <FileCheck className="w-4 h-4" />
-              <span>What to Submit When You Finish</span>
+              <span>Submission Deliverables</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-              Submit your GitHub repository link plus screenshots showing: (1) Terminal <code className="font-mono text-emerald-300">Product::count()</code> &ge; 100, (2) Your Storefront Catalog in Chrome, (3) Your Shopping Cart, and (4) Your Admin Page.
+              Submit your GitHub repository link plus screenshots of: (1) Your database/Tinker count showing <strong>&ge; 100 products with images</strong>, (2) Your Storefront Catalog showing uploaded photos, (3) Your Add/Edit Product form with Image Upload, and (4) Working Search/Pagination.
             </p>
           </div>
           <Link

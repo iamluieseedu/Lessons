@@ -84,7 +84,7 @@ export default function LaravelCoursePage() {
               Laravel 11 E-Commerce Storefront Practical Exam
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Full-stack E-Commerce build with normalized categories &amp; products, Factories &amp; Seeders (minimum 100 items verified in Tinker), Eloquent pagination, search, filters, shopping cart, and Admin CRUD.
+              Build your own E-Commerce app in Laravel 11 with complete CRUD (Create, Read, Update, Delete), real Image Upload saved to the database, and at least 100 products uploaded by yourself.
             </p>
           </div>
           <Link
