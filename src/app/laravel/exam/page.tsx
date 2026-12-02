@@ -641,24 +641,55 @@ git push -u origin main`}
           </div>
         </section>
 
-        {/* Submission Footer */}
-        <section className="rounded-2xl bg-slate-900 text-slate-100 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
-              <FileCheck className="w-4 h-4" />
-              <span>Submission Deliverables</span>
+        {/* Large Prominent Submission Section — GitHub Repository Link */}
+        <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950 text-slate-100 p-8 sm:p-10 shadow-xl border-2 border-rose-500/40 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-extrabold uppercase tracking-wider text-rose-300">
+                <FileCheck className="w-4 h-4" />
+                <span>Final Exam Submission</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Submit Your Public GitHub Repository Link
+              </h2>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-              Submit your GitHub repository link plus screenshots of: (1) Your database/Tinker count showing <strong>&ge; 100 products with images</strong>, (2) Your Storefront Catalog showing uploaded photos, (3) Your Add/Edit Product form with Image Upload, and (4) Working Search/Pagination.
-            </p>
+
+            <Link
+              href="/courses/laravel-framework"
+              className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold transition shrink-0 text-center inline-flex items-center justify-center gap-2 shadow-md"
+            >
+              <Globe className="w-4 h-4" />
+              <span>Back to Laravel Course</span>
+            </Link>
           </div>
-          <Link
-            href="/courses/laravel-framework"
-            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0 text-center inline-flex items-center justify-center gap-1.5"
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>Back to Laravel Course</span>
-          </Link>
+
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+            Your official submission for this Practical Exam is your <strong>GitHub Repository Link</strong> containing your complete Laravel 11 E-Commerce project. Make sure your repository is set to <strong>Public</strong> so your instructor can open, inspect, and verify your work!
+          </p>
+
+          <div className="rounded-2xl bg-slate-950/90 border border-slate-700 p-4 sm:p-5 space-y-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Format of the Link You Will Submit:
+            </div>
+            <div className="font-mono text-sm sm:text-base font-extrabold text-emerald-300 break-all">
+              https://github.com/YOUR-USERNAME/laravel-ecommerce
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
+            <div className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-1">
+              <div className="font-extrabold text-rose-300">1. Complete Laravel Source Code</div>
+              <p className="text-slate-300 text-xs leading-relaxed">
+                Includes your migrations, models, controllers, routes, and custom Blade CRUD views pushed to <code className="font-mono text-white">main</code>.
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-1">
+              <div className="font-extrabold text-amber-300">2. Proof of 100+ Uploaded Products &amp; Images</div>
+              <p className="text-slate-300 text-xs leading-relaxed">
+                Include your database file/export (or screenshots in README) showing <strong>&ge; 100 student-uploaded products with images</strong> and working CRUD.
+              </p>
+            </div>
+          </div>
         </section>
       </main>
     </div>
