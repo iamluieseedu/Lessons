@@ -13,9 +13,8 @@ import {
   Layers,
   Globe,
   Wifi,
-  ShieldAlert,
   Video,
-  EyeOff,
+  Sparkles,
 } from 'lucide-react';
 
 const CHECKLIST_ITEMS = [
@@ -35,14 +34,8 @@ const CHECKLIST_ITEMS = [
 export default function MobDevFinalExamPage() {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [isObscured, setIsObscured] = useState<boolean>(false);
-  const [guardToast, setGuardToast] = useState<string | null>(null);
 
-  const triggerGuardNotice = (msg: string) => {
-    setGuardToast(msg);
-    window.setTimeout(() => setGuardToast(null), 2600);
-  };
-
-  // Anti-copy, anti-right-click, and screenshot-deterrent blur on focus loss / PrintScreen
+  // Silent anti-copy, anti-right-click, and focus-blur protection
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase();
@@ -55,9 +48,6 @@ export default function MobDevFinalExamPage() {
         if (e.key === 'PrintScreen' || (e.shiftKey && key === 's')) {
           setIsObscured(true);
           window.setTimeout(() => setIsObscured(false), 3000);
-          triggerGuardNotice('Screenshots are disabled on this exam page — please type the code manually.');
-        } else {
-          triggerGuardNotice('Copy & shortcuts are disabled — type the code manually in Android Studio!');
         }
       }
     };
@@ -89,58 +79,24 @@ export default function MobDevFinalExamPage() {
   const ReadOnlyCodeBlock = ({ title, code }: { title: string; code: string }) => (
     <div
       className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 text-slate-100 shadow-md select-none"
-      onCopy={(e) => {
-        e.preventDefault();
-        triggerGuardNotice('Copying code is disabled — type it manually to practice!');
-      }}
+      onCopy={(e) => e.preventDefault()}
       onCut={(e) => e.preventDefault()}
-      onContextMenu={(e) => {
-        e.preventDefault();
-        triggerGuardNotice('Right-click is disabled on code blocks.');
-      }}
+      onContextMenu={(e) => e.preventDefault()}
     >
       <div className="px-5 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-3">
         <span className="text-xs sm:text-sm font-mono font-bold text-slate-200 flex items-center gap-2">
           <Terminal className="w-4 h-4 text-sky-400 shrink-0" />
           <span className="truncate">{title}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 shrink-0">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          <span>Type Manually</span>
-        </span>
       </div>
 
-      <div className="relative">
-        {/* Subtle anti-OCR watermark overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.06] flex flex-wrap items-center justify-around gap-10 -rotate-12 select-none"
-        >
-          {Array.from({ length: 8 }).map((_, idx) => (
-            <span key={idx} className="font-mono text-sm font-black tracking-widest text-white whitespace-nowrap">
-              MOB DEV FINAL EXAM • TYPE MANUALLY
-            </span>
-          ))}
-        </div>
-
-        <pre
-          className={`p-5 sm:p-6 text-[13px] sm:text-sm font-mono leading-7 overflow-x-auto text-slate-100 transition duration-200 ${
-            isObscured ? 'blur-lg opacity-20' : ''
-          }`}
-        >
-          <code>{code}</code>
-        </pre>
-
-        {isObscured && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/75 text-center p-6 space-y-2">
-            <EyeOff className="w-7 h-7 text-amber-400" />
-            <div className="text-sm font-extrabold text-white">Code Protected While Window Is Unfocused</div>
-            <div className="text-xs text-slate-300 max-w-md">
-              Click back inside this browser window to continue reading and typing your code manually.
-            </div>
-          </div>
-        )}
-      </div>
+      <pre
+        className={`p-5 sm:p-6 text-[13px] sm:text-sm font-mono leading-7 overflow-x-auto text-slate-100 transition duration-150 ${
+          isObscured ? 'blur-md opacity-10' : ''
+        }`}
+      >
+        <code>{code}</code>
+      </pre>
     </div>
   );
 
@@ -163,25 +119,11 @@ export default function MobDevFinalExamPage() {
   return (
     <div
       className="min-h-screen bg-[#f8fafc] text-slate-800 font-sans pb-28 antialiased select-none print:hidden"
-      onContextMenu={(e) => {
-        e.preventDefault();
-        triggerGuardNotice('Right-click is disabled on this Final Exam page.');
-      }}
-      onCopy={(e) => {
-        e.preventDefault();
-        triggerGuardNotice('Copying is disabled — please type the code manually!');
-      }}
+      onContextMenu={(e) => e.preventDefault()}
+      onCopy={(e) => e.preventDefault()}
     >
       {/* Hide page if user tries to Print / Save as PDF */}
       <style>{`@media print { body { display: none !important; } }`}</style>
-
-      {/* Guard Warning Toast */}
-      {guardToast && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-xl bg-slate-900 text-amber-300 border border-amber-500/40 px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 shrink-0" />
-          <span>{guardToast}</span>
-        </div>
-      )}
 
       {/* Sticky Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-5 sm:px-8 py-4 shadow-sm">
@@ -235,7 +177,7 @@ export default function MobDevFinalExamPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-200 leading-8 max-w-3xl">
-            In this Final Exam, you will create your own <strong>custom-named E-Commerce Android App</strong> in <strong>Android Studio (Kotlin + XML)</strong> connected to a <strong>XAMPP MySQL Database</strong> containing <strong>at least 50 products</strong>. Every student must choose their own unique store name (e.g., <em>TechHub, SneakerZone, KapeCart, BookHaven, GadgetMart</em>) and type all code manually to master full <strong>CREATE, READ, UPDATE, and DELETE (CRUD)</strong>.
+            In this Final Exam, you will create your own <strong>custom-named E-Commerce Android App</strong> in <strong>Android Studio (Kotlin + XML)</strong> connected to a <strong>XAMPP MySQL Database</strong> containing <strong>at least 50 products</strong>. Every student must choose their own unique store name (e.g., <em>TechHub, SneakerZone, KapeCart, BookHaven, GadgetMart</em>) and implement full <strong>CREATE, READ, UPDATE, and DELETE (CRUD)</strong>.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
@@ -262,13 +204,13 @@ export default function MobDevFinalExamPage() {
           </div>
         </header>
 
-        {/* Exam Integrity Rule */}
-        <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-5 sm:p-6 flex items-start gap-3.5 text-amber-950">
-          <ShieldAlert className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
+        {/* Custom App Name Note */}
+        <div className="rounded-2xl bg-sky-50 border border-sky-200 p-5 sm:p-6 flex items-start gap-3.5 text-sky-950">
+          <Sparkles className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
           <div className="space-y-1 text-sm sm:text-[15px] leading-7">
-            <div className="font-extrabold text-amber-900">No Copy-Paste &amp; Choose Your Own App Name</div>
+            <div className="font-extrabold text-sky-900">Choose Your Own Unique E-Commerce App Name</div>
             <p>
-              Copy-paste and screenshots are intentionally disabled on this exam guide so you practice typing real Kotlin, XML, PHP, and SQL code yourself. Wherever you see <code className="font-mono font-bold bg-amber-100 px-1.5 py-0.5 rounded">yourstore</code> or <code className="font-mono font-bold bg-amber-100 px-1.5 py-0.5 rounded">YourStoreName</code>, replace it with <strong>your own unique E-Commerce app name</strong>!
+              Wherever you see <code className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-sky-200">yourstore</code> or <code className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-sky-200">YourStoreName</code> in the steps below, replace it with <strong>your own unique brand name</strong> (for example: <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200">kapecart</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200">sneakerzone</code>, or <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200">techhub</code>).
             </p>
           </div>
         </div>
