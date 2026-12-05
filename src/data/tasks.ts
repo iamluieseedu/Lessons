@@ -308,6 +308,35 @@ export const DEFAULT_TASKS: CourseTask[] = [
     isExternal: true
   },
   {
+    id: 'android-final-exam-ecommerce',
+    courseFolderId: 'mobdev',
+    courseCode: 'IT-MD1',
+    courseTitle: 'Mob Dev 1 Lab',
+    title: 'Final Exam: ShopEasy — E-Commerce Android App with XAMPP MySQL CRUD',
+    badge: 'Final Practical Exam • Mob Dev 1',
+    phaseTag: 'Final Exam: Full-Stack Android CRUD + XAMPP',
+    type: 'Graded Lab Task',
+    difficulty: 'Intermediate',
+    status: 'active',
+    duration: '120 - 180 mins',
+    weekAlignment: 'Final Practical Examination',
+    description: 'Build a complete database-driven E-Commerce Android Application ("ShopEasy") in Android Studio (Kotlin + XML) connected to XAMPP MySQL via a PHP REST API and Volley. Includes step-by-step code and instructions for full CREATE, READ, UPDATE, and DELETE (CRUD) operations.',
+    objectives: [
+      'Create the shopeasy_db database and products table in XAMPP phpMyAdmin',
+      'Build the 5 PHP REST API endpoints (db, get_products, add_product, update_product, delete_product) inside C:\\xampp\\htdocs\\shopeasy_api\\',
+      'Configure Volley HTTP client, INTERNET permission, and usesCleartextTraffic="true" in Android Studio',
+      'Implement full Android CRUD (Add, View List, Edit, Delete) synced live with MySQL and submit via Public GitHub link'
+    ],
+    deliverables: [
+      'Public GitHub repository containing ShopEasyApp Android project, shopeasy_api PHP files, and shopeasy_db.sql',
+      'Screenshots of working CREATE, READ, UPDATE, and DELETE on Android Emulator and phpMyAdmin'
+    ],
+    techStack: ['Android Studio', 'Kotlin', 'XML Layouts', 'Volley HTTP', 'XAMPP MySQL', 'PHP REST API'],
+    launchUrl: '/mobdev/final-exam/',
+    actionText: 'Launch Final Exam Guide',
+    isExternal: true
+  },
+  {
     id: 'c-scanf-interactive-lab',
     courseFolderId: 'cpp',
     courseCode: 'CS-CPP1',
